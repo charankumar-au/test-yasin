@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Yasin Restaurant – Medavakkam, Chennai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --saffron:   #F4820A;
+      --gold:      #E8B04B;
+      --crimson:   #C0392B;
+      --emerald:   #1B6B45;
+      --cream:     #FDF6EC;
+      --dark:      #1A1009;
+      --charcoal:  #2D1F0E;
+      --rose:      #F9D3B0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(26,16,9,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(244,130,10,0.25);
+    }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--gold); letter-spacing: 1px; }
+    .nav-logo span { color: var(--saffron); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { color: #ddd; text-decoration: none; font-size: 0.9rem; letter-spacing: 0.5px; transition: color .25s; }
+    .nav-links a:hover { color: var(--saffron); }
+    .nav-cta {
+      background: var(--saffron); color: #fff; border: none; padding: 10px 22px;
+      border-radius: 30px; font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+      font-weight: 500; cursor: pointer; text-decoration: none; transition: background .2s;
+    }
+    .nav-cta:hover { background: var(--crimson); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(160deg, rgba(26,16,9,0.85) 0%, rgba(192,57,43,0.35) 60%, rgba(27,107,69,0.3) 100%),
+        url('https://images.unsplash.com/photo-1563245372-f21724e3856d?w=1600&q=80') center/cover no-repeat;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 120px 24px 80px;
+    }
+    .hero-badge {
+      background: var(--saffron); color: #fff; font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 2px; text-transform: uppercase; padding: 6px 18px; border-radius: 20px;
+      margin-bottom: 24px; display: inline-block;
+    }
+    #hero h1 {
+      font-family: 'Playfair Display', serif; font-size: clamp(3rem,8vw,6rem);
+      color: #fff; line-height: 1.05; margin-bottom: 16px;
+    }
+    #hero h1 em { color: var(--gold); font-style: italic; }
+    #hero p {
+      color: rgba(255,255,255,0.82); font-size: 1.1rem; max-width: 560px;
+      line-height: 1.7; margin-bottom: 36px;
+    }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--saffron); color: #fff; padding: 14px 34px;
+      border-radius: 50px; text-decoration: none; font-weight: 500; font-size: 1rem;
+      transition: transform .2s, background .2s; display: inline-block;
+    }
+    .btn-primary:hover { background: var(--crimson); transform: translateY(-2px); }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.6); color: #fff; padding: 14px 34px;
+      border-radius: 50px; text-decoration: none; font-weight: 500; font-size: 1rem;
+      transition: background .2s, border-color .2s; display: inline-block;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.12); border-color: #fff; }
+
+    .hero-stats {
+      margin-top: 64px; display: flex; gap: 40px; flex-wrap: wrap; justify-content: center;
+    }
+    .stat {
+      text-align: center; color: #fff;
+    }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 2.4rem; color: var(--gold); }
+    .stat-label { font-size: 0.82rem; color: rgba(255,255,255,0.7); letter-spacing: 0.5px; }
+
+    /* ── MARQUEE STRIP ── */
+    .marquee-wrap {
+      background: var(--saffron); overflow: hidden; white-space: nowrap;
+      padding: 13px 0; font-size: 0.88rem; color: #fff; letter-spacing: 1.5px; text-transform: uppercase;
+    }
+    .marquee-inner { display: inline-block; animation: marquee 22s linear infinite; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── SECTIONS ── */
+    section { padding: 90px 48px; }
+    .section-tag {
+      color: var(--saffron); text-transform: uppercase; letter-spacing: 2px;
+      font-size: 0.78rem; font-weight: 500; margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif; font-size: clamp(2rem,4vw,3rem);
+      line-height: 1.15; margin-bottom: 18px; color: var(--charcoal);
+    }
+    .section-sub { color: #666; max-width: 560px; line-height: 1.75; }
+
+    /* ── ABOUT ── */
+    #about {
+      background: #fff; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+    }
+    .about-img-wrap { position: relative; }
+    .about-img-wrap img {
+      width: 100%; border-radius: 16px; object-fit: cover; height: 480px;
+      box-shadow: 12px 18px 50px rgba(0,0,0,0.15);
+    }
+    .about-badge-float {
+      position: absolute; bottom: -20px; right: -20px;
+      background: var(--saffron); color: #fff; padding: 24px;
+      border-radius: 12px; font-family: 'Playfair Display', serif; font-size: 1rem;
+      text-align: center; box-shadow: 0 8px 30px rgba(244,130,10,0.4);
+    }
+    .about-badge-float strong { display: block; font-size: 1.8rem; }
+    .about-features { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .feature-chip {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--cream); border-radius: 10px; padding: 12px 16px;
+      font-size: 0.88rem; color: var(--charcoal); font-weight: 500;
+    }
+    .feature-chip .icon { font-size: 1.3rem; }
+
+    /* ── MENU ── */
+    #menu { background: var(--cream); }
+    .menu-tabs { display: flex; gap: 12px; flex-wrap: wrap; margin: 32px 0; }
+    .tab {
+      padding: 10px 24px; border-radius: 30px; border: 2px solid #ddd;
+      background: transparent; cursor: pointer; font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem; color: #555; transition: all .2s;
+    }
+    .tab.active, .tab:hover { background: var(--saffron); border-color: var(--saffron); color: #fff; }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(280px,1fr)); gap: 28px; }
+    .menu-card {
+      background: #fff; border-radius: 16px; overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07); transition: transform .25s, box-shadow .25s;
+    }
+    .menu-card:hover { transform: translateY(-6px); box-shadow: 0 12px 35px rgba(0,0,0,0.14); }
+    .menu-card img { width: 100%; height: 200px; object-fit: cover; }
+    .menu-card-body { padding: 18px; }
+    .menu-card-body h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; margin-bottom: 6px; }
+    .menu-card-body p { font-size: 0.85rem; color: #777; line-height: 1.6; margin-bottom: 14px; }
+    .menu-card-foot { display: flex; align-items: center; justify-content: space-between; }
+    .price { font-size: 1.1rem; font-weight: 700; color: var(--saffron); }
+    .veg-tag {
+      font-size: 0.72rem; font-weight: 500; padding: 3px 10px; border-radius: 20px;
+      background: #e8f5e9; color: var(--emerald); border: 1px solid var(--emerald);
+    }
+    .nonveg-tag {
+      font-size: 0.72rem; font-weight: 500; padding: 3px 10px; border-radius: 20px;
+      background: #fdecea; color: var(--crimson); border: 1px solid var(--crimson);
+    }
+
+    /* ── SPECIALS BANNER ── */
+    #specials {
+      background: linear-gradient(135deg, var(--crimson) 0%, #8B0000 100%);
+      color: #fff; text-align: center; padding: 70px 48px;
+    }
+    #specials .section-title { color: #fff; }
+    #specials .section-sub { color: rgba(255,255,255,0.8); margin: 0 auto 40px; }
+    .specials-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 24px; max-width: 900px; margin: 0 auto; }
+    .special-item {
+      background: rgba(255,255,255,0.12); border-radius: 14px; padding: 28px 20px;
+      backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.2); text-align: center;
+    }
+    .special-item .dish-icon { font-size: 2.8rem; margin-bottom: 12px; }
+    .special-item h4 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 6px; }
+    .special-item p { font-size: 0.82rem; color: rgba(255,255,255,0.75); }
+    .special-item .tag { margin-top: 12px; background: var(--gold); color: #1a1009; font-size: 0.75rem; font-weight: 600; padding: 4px 12px; border-radius: 20px; display: inline-block; }
+
+    /* ── REVIEWS ── */
+    #reviews { background: #fff; }
+    .reviews-header { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 20px; margin-bottom: 48px; }
+    .google-score {
+      background: var(--cream); border-radius: 16px; padding: 24px 32px;
+      display: flex; align-items: center; gap: 20px; border: 1px solid #eee;
+    }
+    .google-logo { font-size: 2.2rem; }
+    .score-num { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--saffron); line-height: 1; }
+    .stars { color: #F4B400; font-size: 1.2rem; margin: 4px 0; }
+    .score-label { font-size: 0.82rem; color: #888; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(300px,1fr)); gap: 24px; }
+    .review-card {
+      background: var(--cream); border-radius: 14px; padding: 24px;
+      border: 1px solid #ece5d9; transition: box-shadow .2s;
+    }
+    .review-card:hover { box-shadow: 0 8px 28px rgba(0,0,0,0.08); }
+    .reviewer { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .reviewer-avatar {
+      width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; font-size: 1.1rem; font-weight: 700; color: #fff; flex-shrink: 0;
+    }
+    .reviewer-info h4 { font-size: 0.92rem; font-weight: 500; }
+    .reviewer-info .date { font-size: 0.78rem; color: #aaa; }
+    .review-stars { color: #F4B400; font-size: 0.9rem; margin-bottom: 10px; }
+    .review-text { font-size: 0.88rem; color: #555; line-height: 1.7; font-style: italic; }
+    .google-icon { margin-left: auto; opacity: 0.4; font-size: 1rem; }
+
+    /* ── LOCATION ── */
+    #location { background: var(--cream); display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .location-info { }
+    .location-info .section-title { margin-bottom: 24px; }
+    .info-rows { display: flex; flex-direction: column; gap: 18px; }
+    .info-row { display: flex; gap: 14px; align-items: flex-start; }
+    .info-icon {
+      width: 44px; height: 44px; background: var(--saffron); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .info-content h4 { font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: #aaa; margin-bottom: 4px; }
+    .info-content p, .info-content a { font-size: 0.97rem; color: var(--charcoal); text-decoration: none; line-height: 1.6; }
+    .info-content a:hover { color: var(--saffron); }
+    .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; margin-top: 6px; }
+    .hours-row { display: flex; justify-content: space-between; font-size: 0.88rem; color: #555; }
+    .map-embed {
+      border-radius: 18px; overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #ddd;
+    }
+    .map-embed iframe { width: 100%; height: 420px; border: none; display: block; }
+
+    /* ── CTA ── */
+    #cta {
+      background: linear-gradient(135deg, var(--emerald) 0%, #0f3d23 100%);
+      text-align: center; padding: 90px 48px; color: #fff;
+    }
+    #cta .section-title { color: #fff; }
+    #cta p { color: rgba(255,255,255,0.8); max-width: 520px; margin: 0 auto 36px; line-height: 1.75; }
+    .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .cta-btn {
+      padding: 14px 34px; border-radius: 50px; font-size: 1rem; font-weight: 500;
+      text-decoration: none; display: inline-block; transition: transform .2s, background .2s;
+    }
+    .cta-btn-saffron { background: var(--saffron); color: #fff; }
+    .cta-btn-saffron:hover { background: #d4700a; transform: translateY(-2px); }
+    .cta-btn-white { background: rgba(255,255,255,0.15); color: #fff; border: 2px solid rgba(255,255,255,0.5); }
+    .cta-btn-white:hover { background: rgba(255,255,255,0.25); transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark); color: rgba(255,255,255,0.65);
+      padding: 52px 48px 32px; display: grid;
+      grid-template-columns: 2fr 1fr 1fr; gap: 40px;
+    }
+    .footer-brand .nav-logo { margin-bottom: 14px; display: block; }
+    .footer-brand p { font-size: 0.88rem; line-height: 1.75; max-width: 280px; }
+    footer h5 { color: #fff; font-size: 0.92rem; font-weight: 600; margin-bottom: 16px; letter-spacing: 0.5px; }
+    footer ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    footer ul a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.88rem; transition: color .2s; }
+    footer ul a:hover { color: var(--saffron); }
+    .footer-bottom {
+      background: var(--dark); text-align: center; padding: 18px 48px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.4); font-size: 0.8rem;
+    }
+    .footer-social { display: flex; gap: 12px; margin-top: 18px; }
+    .social-btn {
+      width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center; font-size: 1rem;
+      text-decoration: none; transition: background .2s;
+    }
+    .social-btn:hover { background: var(--saffron); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      section { padding: 60px 20px; }
+      #about, #location { grid-template-columns: 1fr; }
+      .about-badge-float { right: 0; bottom: -15px; }
+      footer { grid-template-columns: 1fr; gap: 28px; padding: 40px 20px 24px; }
+      .footer-bottom { padding: 16px 20px; }
+      #hero { padding: 100px 20px 60px; }
+      .hero-stats { gap: 24px; }
+    }
+
+    /* scroll reveal */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo"><span>ياسين</span> Yasin</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#location">Location</a></li>
+  </ul>
+  <a href="tel:+919087299399" class="nav-cta">📞 Reserve a Table</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <span class="hero-badge">🌿 Halal Certified · Est. Medavakkam</span>
+  <h1>Taste of <em>Authentic</em><br>Mughlai & North Indian</h1>
+  <p>From succulent Chicken Tikka to aromatic Biryani — every dish at Yasin Restaurant is a celebration of bold spices and heartfelt cooking.</p>
+  <div class="hero-btns">
+    <a href="#menu" class="btn-primary">Explore Menu</a>
+    <a href="#location" class="btn-outline">Find Us</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">4.4</div><div class="stat-label">Google Rating</div></div>
+    <div class="stat"><div class="stat-num">1000+</div><div class="stat-label">Happy Guests</div></div>
+    <div class="stat"><div class="stat-num">₹500</div><div class="stat-label">Avg per Person</div></div>
+    <div class="stat"><div class="stat-num">12PM–11PM</div><div class="stat-label">Open Daily</div></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    &nbsp; 🍗 Chicken Tikka &nbsp;•&nbsp; 🍛 Chicken Biryani &nbsp;•&nbsp; 🥩 Mutton Korma &nbsp;•&nbsp; 🫓 Butter Naan &nbsp;•&nbsp; 🍲 Dal Makhani &nbsp;•&nbsp; 🌶️ Seekh Kebab &nbsp;•&nbsp; 🥗 Raita &nbsp;•&nbsp; ☕ Masala Chai &nbsp;•&nbsp;
+    &nbsp; 🍗 Chicken Tikka &nbsp;•&nbsp; 🍛 Chicken Biryani &nbsp;•&nbsp; 🥩 Mutton Korma &nbsp;•&nbsp; 🫓 Butter Naan &nbsp;•&nbsp; 🍲 Dal Makhani &nbsp;•&nbsp; 🌶️ Seekh Kebab &nbsp;•&nbsp; 🥗 Raita &nbsp;•&nbsp; ☕ Masala Chai &nbsp;•&nbsp;
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-img-wrap reveal">
+    <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=800&q=80" alt="Restaurant ambiance"/>
+    <div class="about-badge-float">
+      <strong>🌿</strong>
+      100% Halal<br>Certified
+    </div>
+  </div>
+  <div class="reveal">
+    <p class="section-tag">Who We Are</p>
+    <h2 class="section-title">A Beloved Dining<br>Experience in Medavakkam</h2>
+    <p class="section-sub">Yasin Restaurant is one of Medavakkam's favourite casual dining destinations, celebrated for rich Mughlai and North Indian cuisine. Located on Velachery Main Road, we bring the finest halal cooking to South Chennai — with warm hospitality and generous portions.</p>
+    <div class="about-features">
+      <div class="feature-chip"><span class="icon">🌿</span> Halal Certified</div>
+      <div class="feature-chip"><span class="icon">🅿️</span> Free Parking</div>
+      <div class="feature-chip"><span class="icon">💳</span> Card Accepted</div>
+      <div class="feature-chip"><span class="icon">🎵</span> Live Music</div>
+      <div class="feature-chip"><span class="icon">🥗</span> Veg & Non-Veg</div>
+      <div class="feature-chip"><span class="icon">🚚</span> Delivery Available</div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="reveal" style="text-align:center;">
+    <p class="section-tag">Our Menu</p>
+    <h2 class="section-title">Crafted with Passion &amp; Spice</h2>
+    <p class="section-sub" style="margin: 0 auto 32px;">Every recipe is a labour of love — using traditional spice blends and the freshest ingredients.</p>
+  </div>
+
+  <div class="menu-tabs reveal">
+    <button class="tab active" onclick="filterMenu('all', this)">All</button>
+    <button class="tab" onclick="filterMenu('biryani', this)">Biryani</button>
+    <button class="tab" onclick="filterMenu('grills', this)">Grills & Kebabs</button>
+    <button class="tab" onclick="filterMenu('curry', this)">Curries</button>
+    <button class="tab" onclick="filterMenu('bread', this)">Breads</button>
+    <button class="tab" onclick="filterMenu('veg', this)">Veg</button>
+  </div>
+
+  <div class="menu-grid" id="menuGrid">
+    <!-- Cards injected by JS -->
+  </div>
+</section>
+
+<!-- SPECIALS -->
+<section id="specials">
+  <p class="section-tag" style="color:var(--gold);">Must-Try</p>
+  <h2 class="section-title">Chef's Special Picks</h2>
+  <p class="section-sub">Our guests keep coming back for these iconic dishes. Don't leave without trying them!</p>
+  <div class="specials-grid">
+    <div class="special-item">
+      <div class="dish-icon">🍗</div>
+      <h4>Chicken Tikka</h4>
+      <p>Smoky, marinated pieces grilled to perfection in our clay oven</p>
+      <span class="tag">⭐ Most Ordered</span>
+    </div>
+    <div class="special-item">
+      <div class="dish-icon">🍛</div>
+      <h4>Chicken Biryani</h4>
+      <p>Fragrant basmati rice layered with tender chicken & whole spices</p>
+      <span class="tag">⭐ House Specialty</span>
+    </div>
+    <div class="special-item">
+      <div class="dish-icon">🥩</div>
+      <h4>Mutton Seekh Kebab</h4>
+      <p>Minced mutton skewers with fresh herbs, charred on open flame</p>
+      <span class="tag">⭐ Crowd Favourite</span>
+    </div>
+    <div class="special-item">
+      <div class="dish-icon">🫓</div>
+      <h4>Butter Garlic Naan</h4>
+      <p>Pillowy leavened bread brushed generously with garlic butter</p>
+      <span class="tag">⭐ Best Pairing</span>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-header reveal">
+    <div>
+      <p class="section-tag">What Our Guests Say</p>
+      <h2 class="section-title">Google Reviews</h2>
+    </div>
+    <div class="google-score">
+      <div class="google-logo">🟡</div>
+      <div>
+        <div class="score-num">4.4</div>
+        <div class="stars">★★★★½</div>
+        <div class="score-label">1,000+ Google reviews</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reviews-grid reveal">
+    <div class="review-card">
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:#E91E63;">AM</div>
+        <div class="reviewer-info">
+          <h4>Arjun M.</h4>
+          <div class="date">2 weeks ago · Google</div>
+        </div>
+        <span class="google-icon">G</span>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Absolutely the best biryani in Medavakkam! The chicken tikka is out of this world — perfectly charred and so juicy. Reasonable prices and very attentive staff. Definitely coming back!"</p>
+    </div>
+
+    <div class="review-card">
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:#FF5722;">FH</div>
+        <div class="reviewer-info">
+          <h4>Fathima H.</h4>
+          <div class="date">1 month ago · Google</div>
+        </div>
+        <span class="google-icon">G</span>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Yasin Restaurant never disappoints. The mutton korma is rich and full of flavour — exactly how my grandmother made it. Love the halal certified kitchen. Highly recommend for families!"</p>
+    </div>
+
+    <div class="review-card">
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:#4CAF50;">RK</div>
+        <div class="reviewer-info">
+          <h4>Ravi K.</h4>
+          <div class="date">3 weeks ago · Google</div>
+        </div>
+        <span class="google-icon">G</span>
+      </div>
+      <div class="review-stars">★★★★☆</div>
+      <p class="review-text">"Great ambiance, great food. The seekh kebabs were smoky and tender. Parking is convenient. A solid go-to restaurant in South Chennai. Will visit again with family."</p>
+    </div>
+
+    <div class="review-card">
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:#9C27B0;">SB</div>
+        <div class="reviewer-info">
+          <h4>Suresh B.</h4>
+          <div class="date">2 months ago · Google</div>
+        </div>
+        <span class="google-icon">G</span>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Excellent North Indian food in Chennai. The butter naan with dal makhani combo is heavenly. Staff is friendly and service is fast. Great value for the quality you get!"</p>
+    </div>
+
+    <div class="review-card">
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:#00BCD4;">ZA</div>
+        <div class="reviewer-info">
+          <h4>Zainab A.</h4>
+          <div class="date">5 weeks ago · Google</div>
+        </div>
+        <span class="google-icon">G</span>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Loved the live music vibes! We celebrated our anniversary here and the whole experience was wonderful. Food was delicious especially the Paneer Butter Masala. Will return!"</p>
+    </div>
+
+    <div class="review-card">
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:#FF9800;">MR</div>
+        <div class="reviewer-info">
+          <h4>Mohammed R.</h4>
+          <div class="date">1 week ago · Google</div>
+        </div>
+        <span class="google-icon">G</span>
+      </div>
+      <div class="review-stars">★★★★☆</div>
+      <p class="review-text">"One of the best restaurants in Medavakkam. The chicken biryani is aromatic and very authentic. Cost for two is quite reasonable. Good place for a casual lunch or dinner."</p>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="location-info reveal">
+    <p class="section-tag">Find Us</p>
+    <h2 class="section-title">Visit Yasin<br>Restaurant</h2>
+    <div class="info-rows">
+      <div class="info-row">
+        <div class="info-icon">📍</div>
+        <div class="info-content">
+          <h4>Address</h4>
+          <p>12, Velachery Main Road, Vijayanagaram,<br>Santhosapuram, Medavakkam,<br>Chennai, Tamil Nadu – 600100</p>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">📞</div>
+        <div class="info-content">
+          <h4>Phone</h4>
+          <a href="tel:+919087299399">+91 90872 99399</a>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">🕐</div>
+        <div class="info-content">
+          <h4>Opening Hours</h4>
+          <div class="hours-grid">
+            <div class="hours-row"><span>Mon – Sun</span><span>11:30 AM – 11:30 PM</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">💰</div>
+        <div class="info-content">
+          <h4>Average Cost</h4>
+          <p>₹1000 for two people</p>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">🌐</div>
+        <div class="info-content">
+          <h4>Online Ordering</h4>
+          <p>
+            <a href="https://www.zomato.com/chennai/yasin-restaurant-medavakkam" target="_blank">Zomato</a> &nbsp;|&nbsp;
+            <a href="https://www.swiggy.com/restaurants/yasin-restaurant-medavakkam-chennai-1145171" target="_blank">Swiggy</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="map-embed reveal">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3889.0!2d80.2012!3d12.9236!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525d3b7d5e5555%3A0x0!2sYasin+Restaurant%2C+Velachery+Main+Rd%2C+Santhosapuram%2C+Medavakkam%2C+Chennai%2C+Tamil+Nadu+600100!5e0!3m2!1sen!2sin!4v1680000000000!5m2!1sen!2sin"
+      allowfullscreen="" loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <p class="section-tag" style="color:var(--gold);">Book a Table</p>
+  <h2 class="section-title" style="margin-bottom:16px;">Ready for a<br>Flavourful Experience?</h2>
+  <p>Reserve your table today or order online. We're open every day, ready to serve you the finest Mughlai and North Indian cuisine in Medavakkam.</p>
+  <div class="cta-btns">
+    <a href="tel:+919087299399" class="cta-btn cta-btn-saffron">📞 Call to Reserve</a>
+    <a href="https://www.zomato.com/chennai/yasin-restaurant-medavakkam/order" target="_blank" class="cta-btn cta-btn-white">🍽️ Order Online</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <span class="nav-logo" style="font-size:1.4rem;"><span>ياسين</span> Yasin Restaurant</span>
+    <p>Authentic Mughlai & North Indian cuisine in the heart of Medavakkam, Chennai. Halal certified. Open 7 days a week.</p>
+    <div class="footer-social">
+      <a class="social-btn" href="https://www.instagram.com/yasin.restaurant/" target="_blank">📷</a>
+      <a class="social-btn" href="https://www.zomato.com/chennai/yasin-restaurant-medavakkam" target="_blank">🍽️</a>
+      <a class="social-btn" href="https://maps.google.com/?q=Yasin+Restaurant+Medavakkam+Chennai" target="_blank">🗺️</a>
+    </div>
+  </div>
+  <div>
+    <h5>Quick Links</h5>
+    <ul>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#location">Location</a></li>
+      <li><a href="tel:+919087299399">Contact</a></li>
+    </ul>
+  </div>
+  <div>
+    <h5>Contact</h5>
+    <ul>
+      <li><a href="tel:+919087299399">+91 90872 99399</a></li>
+      <li><a>12, Velachery Main Rd</a></li>
+      <li><a>Medavakkam, Chennai</a></li>
+      <li><a>Tamil Nadu – 600100</a></li>
+      <li><a>11:30 AM – 11:30 PM</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">© 2025 Yasin Restaurant, Medavakkam. All rights reserved. &nbsp;|&nbsp; Designed with ❤️ for an authentic dining experience.</div>
+
+<script>
+  // ── MENU DATA ──
+  const dishes = [
+    { name: "Chicken Biryani", cat: "biryani", price: "₹220", tag: "non-veg", desc: "Fragrant basmati rice layered with tender spiced chicken & caramelized onions.", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=500&q=80" },
+    { name: "Mutton Biryani", cat: "biryani", price: "₹280", tag: "non-veg", desc: "Slow-cooked mutton pieces buried in aromatic saffron-tinged basmati rice.", img: "https://images.unsplash.com/photo-1574653853027-5382a3d23a15?w=500&q=80" },
+    { name: "Veg Biryani", cat: "biryani veg", price: "₹160", tag: "veg", desc: "Garden-fresh vegetables cooked with whole spices and long-grain basmati.", img: "https://images.unsplash.com/photo-1596797038530-2c107229654b?w=500&q=80" },
+    { name: "Chicken Tikka", cat: "grills", price: "₹250", tag: "non-veg", desc: "Marinated chicken chunks grilled in a clay oven for a smoky charred finish.", img: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=500&q=80" },
+    { name: "Seekh Kebab", cat: "grills", price: "₹220", tag: "non-veg", desc: "Spiced minced mutton skewers, flame-grilled and served with mint chutney.", img: "https://images.unsplash.com/photo-1544025162-d76694265947?w=500&q=80" },
+    { name: "Tandoori Chicken", cat: "grills", price: "₹290", tag: "non-veg", desc: "Whole leg pieces marinated overnight in yogurt & spices, baked in tandoor.", img: "https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=500&q=80" },
+    { name: "Butter Chicken", cat: "curry", price: "₹220", tag: "non-veg", desc: "Tender chicken in a rich, creamy tomato sauce — a timeless Indian classic.", img: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=500&q=80" },
+    { name: "Mutton Korma", cat: "curry", price: "₹260", tag: "non-veg", desc: "Slow-braised mutton in a luxurious yogurt-nut gravy with fragrant spices.", img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=500&q=80" },
+    { name: "Dal Makhani", cat: "curry veg", price: "₹150", tag: "veg", desc: "Black lentils slow-cooked overnight with butter, cream and tomato.", img: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=500&q=80" },
+    { name: "Paneer Butter Masala", cat: "curry veg", price: "₹190", tag: "veg", desc: "Cottage cheese cubes in a luscious, mildly spiced buttery tomato gravy.", img: "https://images.unsplash.com/photo-1604579256453-f2a82a0832bf?w=500&q=80" },
+    { name: "Butter Garlic Naan", cat: "bread veg", price: "₹60", tag: "veg", desc: "Leavened flatbread brushed with garlic butter, baked in the tandoor.", img: "https://images.unsplash.com/photo-1613564834361-9436948817d1?w=500&q=80" },
+    { name: "Tandoori Roti", cat: "bread veg", price: "₹40", tag: "veg", desc: "Whole-wheat flatbread baked fresh in our clay oven. Simple and perfect.", img: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=500&q=80" },
+  ];
+
+  let active = 'all';
+
+  function renderMenu(filter) {
+    const grid = document.getElementById('menuGrid');
+    const list = filter === 'all' ? dishes : dishes.filter(d => d.cat.includes(filter));
+    grid.innerHTML = list.map(d => `
+      <div class="menu-card">
+        <img src="${d.img}" alt="${d.name}" loading="lazy"/>
+        <div class="menu-card-body">
+          <h3>${d.name}</h3>
+          <p>${d.desc}</p>
+          <div class="menu-card-foot">
+            <span class="price">${d.price}</span>
+            <span class="${d.tag === 'veg' ? 'veg-tag' : 'nonveg-tag'}">${d.tag === 'veg' ? '🟢 Veg' : '🔴 Non-Veg'}</span>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function filterMenu(cat, btn) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    renderMenu(cat);
+  }
+
+  renderMenu('all');
+
+  // ── SCROLL REVEAL ──
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
